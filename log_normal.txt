@@ -1,0 +1,259 @@
+C:\Users\Karthik\anaconda3\envs\myenv\lib\site-packages\pygame\pkgdata.py:25: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  from pkg_resources import resource_stream, resource_exists
+pygame 2.5.2 (SDL 2.28.3, Python 3.9.5)
+Hello from the pygame community. https://www.pygame.org/contribute.html
+[NORMAL] OVERRIDE: Leg 1 forced to GREEN
+
+======================================================================
+[NORMAL] VEHICLE GENERATION THREAD STARTED
+[NORMAL] Time: 2025-11-03 14:29:09
+======================================================================
+
+[NORMAL] Pattern file: C:\Users\Karthik\OneDrive\Documents\tra_app\traffic_pattern.json
+[NORMAL] simTime thread started
+[NORMAL] Simulation started (headless mode)
+[NORMAL] File exists: True
+[NORMAL] Resetting coordinates...
+[NORMAL] Coordinates reset to standard positions
+[NORMAL] Coordinates reset
+[NORMAL] Loading pattern...
+[NORMAL] Pattern loaded
+[NORMAL] Pattern keys: ['scenario', 'scenario_description', 'duration', 'spawn_rate', 'seed', 'enable_emergency', 'generation_time', 'total_vehicles', 'events']
+[NORMAL] Found 600 events
+[NORMAL] Scenario: rush_hour
+[NORMAL] Seed: 8150
+[NORMAL] First event: {'time': 0, 'vehicle_type': 1, 'direction': 0, 'lane': 2, 'will_turn': 1}
+[NORMAL] Starting vehicle spawning loop...
+
+[NORMAL] Spawning vehicle 1:
+[NORMAL]   Type: bus (#1)
+[NORMAL]   Direction: right (#0)
+[NORMAL]   Lane: 2
+[NORMAL]   Will turn: 1
+
+[NORMAL] *** FIRST VEHICLE SPAWNED! ***
+
+[NORMAL] Spawning vehicle 2:
+[NORMAL]   Type: truck (#2)
+[NORMAL]   Direction: left (#2)
+[NORMAL]   Lane: 0
+[NORMAL]   Will turn: 1
+[NORMAL] Spawning vehicle 3:
+[NORMAL]   Type: car (#0)
+[NORMAL]   Direction: left (#2)
+[NORMAL]   Lane: 2
+[NORMAL]   Will turn: 0
+[NORMAL] 10 vehicles spawned
+
+Traceback (most recent call last):
+  File "C:\Users\Karthik\OneDrive\Documents\tra_app\main_normal_web.py", line 703, in Main
+    vehicle.move()
+  File "C:\Users\Karthik\OneDrive\Documents\tra_app\main_normal_web.py", line 340, in move
+    vehiclesNotTurned[self.direction][self.lane].append(self)
+KeyError: 0
+Traceback (most recent call last):
+  File "C:\Users\Karthik\OneDrive\Documents\tra_app\main_normal_web.py", line 703, in Main
+    vehicle.move()
+  File "C:\Users\Karthik\OneDrive\Documents\tra_app\main_normal_web.py", line 340, in move
+    vehiclesNotTurned[self.direction][self.lane].append(self)
+KeyError: 0
+Traceback (most recent call last):
+  File "C:\Users\Karthik\OneDrive\Documents\tra_app\main_normal_web.py", line 703, in Main
+    vehicle.move()
+  File "C:\Users\Karthik\OneDrive\Documents\tra_app\main_normal_web.py", line 340, in move
+    vehiclesNotTurned[self.direction][self.lane].append(self)
+KeyError: 0
+Traceback (most recent call last):
+  File "C:\Users\Karthik\OneDrive\Documents\tra_app\main_normal_web.py", line 703, in Main
+    vehicle.move()
+  File "C:\Users\Karthik\OneDrive\Documents\tra_app\main_normal_web.py", line 340, in move
+    vehiclesNotTurned[self.direction][self.lane].append(self)
+KeyError: 0
+Traceback (most recent call last):
+  File "C:\Users\Karthik\OneDrive\Documents\tra_app\main_normal_web.py", line 703, in Main
+    vehicle.move()
+  File "C:\Users\Karthik\OneDrive\Documents\tra_app\main_normal_web.py", line 340, in move
+    vehiclesNotTurned[self.direction][self.lane].append(self)
+KeyError: 0
+[NORMAL] Time: 30s, Vehicles: 61, Crossed: 2
+[NORMAL] Error in main loop: 0
+[NORMAL] Error in main loop: 0
+[NORMAL] Error in main loop: 0
+[NORMAL] Error in main loop: 0
+[NORMAL] Error in main loop: 0
+[NORMAL] Progress: 100/600
+Traceback (most recent call last):
+  File "C:\Users\Karthik\OneDrive\Documents\tra_app\main_normal_web.py", line 703, in Main
+    vehicle.move()
+  File "C:\Users\Karthik\OneDrive\Documents\tra_app\main_normal_web.py", line 356, in move
+    vehiclesNotTurned[self.direction][self.lane].append(self)
+KeyError: 0
+Traceback (most recent call last):
+  File "C:\Users\Karthik\OneDrive\Documents\tra_app\main_normal_web.py", line 703, in Main
+    vehicle.move()
+  File "C:\Users\Karthik\OneDrive\Documents\tra_app\main_normal_web.py", line 356, in move
+    vehiclesNotTurned[self.direction][self.lane].append(self)
+KeyError: 0
+Traceback (most recent call last):
+  File "C:\Users\Karthik\OneDrive\Documents\tra_app\main_normal_web.py", line 703, in Main
+    vehicle.move()
+  File "C:\Users\Karthik\OneDrive\Documents\tra_app\main_normal_web.py", line 308, in move
+    vehiclesNotTurned[self.direction][self.lane].append(self)
+KeyError: 0
+Traceback (most recent call last):
+  File "C:\Users\Karthik\OneDrive\Documents\tra_app\main_normal_web.py", line 703, in Main
+    vehicle.move()
+  File "C:\Users\Karthik\OneDrive\Documents\tra_app\main_normal_web.py", line 308, in move
+    vehiclesNotTurned[self.direction][self.lane].append(self)
+KeyError: 0
+Traceback (most recent call last):
+  File "C:\Users\Karthik\OneDrive\Documents\tra_app\main_normal_web.py", line 703, in Main
+    vehicle.move()
+  File "C:\Users\Karthik\OneDrive\Documents\tra_app\main_normal_web.py", line 308, in move
+    vehiclesNotTurned[self.direction][self.lane].append(self)
+KeyError: 0
+Traceback (most recent call last):
+  File "C:\Users\Karthik\OneDrive\Documents\tra_app\main_normal_web.py", line 703, in Main
+    vehicle.move()
+  File "C:\Users\Karthik\OneDrive\Documents\tra_app\main_normal_web.py", line 308, in move
+    vehiclesNotTurned[self.direction][self.lane].append(self)
+KeyError: 0
+Traceback (most recent call last):
+  File "C:\Users\Karthik\OneDrive\Documents\tra_app\main_normal_web.py", line 703, in Main
+    vehicle.move()
+  File "C:\Users\Karthik\OneDrive\Documents\tra_app\main_normal_web.py", line 308, in move
+    vehiclesNotTurned[self.direction][self.lane].append(self)
+KeyError: 0
+Traceback (most recent call last):
+  File "C:\Users\Karthik\OneDrive\Documents\tra_app\main_normal_web.py", line 703, in Main
+    vehicle.move()
+  File "C:\Users\Karthik\OneDrive\Documents\tra_app\main_normal_web.py", line 308, in move
+    vehiclesNotTurned[self.direction][self.lane].append(self)
+KeyError: 0
+Traceback (most recent call last):
+  File "C:\Users\Karthik\OneDrive\Documents\tra_app\main_normal_web.py", line 703, in Main
+    vehicle.move()
+  File "C:\Users\Karthik\OneDrive\Documents\tra_app\main_normal_web.py", line 308, in move
+    vehiclesNotTurned[self.direction][self.lane].append(self)
+KeyError: 0
+Traceback (most recent call last):
+  File "C:\Users\Karthik\OneDrive\Documents\tra_app\main_normal_web.py", line 703, in Main
+    vehicle.move()
+  File "C:\Users\Karthik\OneDrive\Documents\tra_app\main_normal_web.py", line 308, in move
+    vehiclesNotTurned[self.direction][self.lane].append(self)
+KeyError: 0
+Traceback (most recent call last):
+  File "C:\Users\Karthik\OneDrive\Documents\tra_app\main_normal_web.py", line 703, in Main
+    vehicle.move()
+  File "C:\Users\Karthik\OneDrive\Documents\tra_app\main_normal_web.py", line 324, in move
+    vehiclesNotTurned[self.direction][self.lane].append(self)
+KeyError: 0
+Traceback (most recent call last):
+  File "C:\Users\Karthik\OneDrive\Documents\tra_app\main_normal_web.py", line 703, in Main
+    vehicle.move()
+  File "C:\Users\Karthik\OneDrive\Documents\tra_app\main_normal_web.py", line 324, in move
+    vehiclesNotTurned[self.direction][self.lane].append(self)
+KeyError: 0
+Traceback (most recent call last):
+  File "C:\Users\Karthik\OneDrive\Documents\tra_app\main_normal_web.py", line 703, in Main
+    vehicle.move()
+  File "C:\Users\Karthik\OneDrive\Documents\tra_app\main_normal_web.py", line 324, in move
+    vehiclesNotTurned[self.direction][self.lane].append(self)
+KeyError: 0
+[NORMAL] Error in main loop: 0
+[NORMAL] Error in main loop: 0
+[NORMAL] Time: 60s, Vehicles: 121, Crossed: 29
+[NORMAL] Error in main loop: 0
+[NORMAL] Error in main loop: 0
+[NORMAL] Error in main loop: 0
+[NORMAL] Error in main loop: 0
+[NORMAL] Error in main loop: 0
+[NORMAL] Error in main loop: 0
+[NORMAL] Error in main loop: 0
+[NORMAL] Error in main loop: 0
+[NORMAL] Time: 90s, Vehicles: 181, Crossed: 53
+[NORMAL] Error in main loop: 0
+[NORMAL] Error in main loop: 0
+[NORMAL] Error in main loop: 0
+[NORMAL] Progress: 200/600
+Traceback (most recent call last):
+  File "C:\Users\Karthik\OneDrive\Documents\tra_app\main_normal_web.py", line 703, in Main
+    vehicle.move()
+  File "C:\Users\Karthik\OneDrive\Documents\tra_app\main_normal_web.py", line 340, in move
+    vehiclesNotTurned[self.direction][self.lane].append(self)
+KeyError: 0
+Traceback (most recent call last):
+  File "C:\Users\Karthik\OneDrive\Documents\tra_app\main_normal_web.py", line 703, in Main
+    vehicle.move()
+  File "C:\Users\Karthik\OneDrive\Documents\tra_app\main_normal_web.py", line 340, in move
+    vehiclesNotTurned[self.direction][self.lane].append(self)
+KeyError: 0
+Traceback (most recent call last):
+  File "C:\Users\Karthik\OneDrive\Documents\tra_app\main_normal_web.py", line 703, in Main
+    vehicle.move()
+  File "C:\Users\Karthik\OneDrive\Documents\tra_app\main_normal_web.py", line 340, in move
+    vehiclesNotTurned[self.direction][self.lane].append(self)
+KeyError: 0
+Traceback (most recent call last):
+  File "C:\Users\Karthik\OneDrive\Documents\tra_app\main_normal_web.py", line 703, in Main
+    vehicle.move()
+  File "C:\Users\Karthik\OneDrive\Documents\tra_app\main_normal_web.py", line 340, in move
+    vehiclesNotTurned[self.direction][self.lane].append(self)
+KeyError: 0
+Traceback (most recent call last):
+  File "C:\Users\Karthik\OneDrive\Documents\tra_app\main_normal_web.py", line 703, in Main
+    vehicle.move()
+  File "C:\Users\Karthik\OneDrive\Documents\tra_app\main_normal_web.py", line 340, in move
+    vehiclesNotTurned[self.direction][self.lane].append(self)
+KeyError: 0
+Traceback (most recent call last):
+  File "C:\Users\Karthik\OneDrive\Documents\tra_app\main_normal_web.py", line 703, in Main
+    vehicle.move()
+  File "C:\Users\Karthik\OneDrive\Documents\tra_app\main_normal_web.py", line 356, in move
+    vehiclesNotTurned[self.direction][self.lane].append(self)
+KeyError: 0
+Traceback (most recent call last):
+  File "C:\Users\Karthik\OneDrive\Documents\tra_app\main_normal_web.py", line 703, in Main
+    vehicle.move()
+  File "C:\Users\Karthik\OneDrive\Documents\tra_app\main_normal_web.py", line 308, in move
+    vehiclesNotTurned[self.direction][self.lane].append(self)
+KeyError: 0
+[NORMAL] Error in main loop: 0
+[NORMAL] Error in main loop: 0
+[NORMAL] Error in main loop: 0
+[NORMAL] Error in main loop: 0
+[NORMAL] Time: 120s, Vehicles: 241, Crossed: 79
+[NORMAL] Error in main loop: 0
+[NORMAL] Error in main loop: 0
+[NORMAL] Error in main loop: 0
+[NORMAL] Progress: 300/600
+Traceback (most recent call last):
+  File "C:\Users\Karthik\OneDrive\Documents\tra_app\main_normal_web.py", line 703, in Main
+    vehicle.move()
+  File "C:\Users\Karthik\OneDrive\Documents\tra_app\main_normal_web.py", line 308, in move
+    vehiclesNotTurned[self.direction][self.lane].append(self)
+KeyError: 0
+Traceback (most recent call last):
+  File "C:\Users\Karthik\OneDrive\Documents\tra_app\main_normal_web.py", line 703, in Main
+    vehicle.move()
+  File "C:\Users\Karthik\OneDrive\Documents\tra_app\main_normal_web.py", line 308, in move
+    vehiclesNotTurned[self.direction][self.lane].append(self)
+KeyError: 0
+Traceback (most recent call last):
+  File "C:\Users\Karthik\OneDrive\Documents\tra_app\main_normal_web.py", line 703, in Main
+    vehicle.move()
+  File "C:\Users\Karthik\OneDrive\Documents\tra_app\main_normal_web.py", line 308, in move
+    vehiclesNotTurned[self.direction][self.lane].append(self)
+KeyError: 0
+Traceback (most recent call last):
+  File "C:\Users\Karthik\OneDrive\Documents\tra_app\main_normal_web.py", line 703, in Main
+    vehicle.move()
+  File "C:\Users\Karthik\OneDrive\Documents\tra_app\main_normal_web.py", line 308, in move
+    vehiclesNotTurned[self.direction][self.lane].append(self)
+KeyError: 0
+Traceback (most recent call last):
+  File "C:\Users\Karthik\OneDrive\Documents\tra_app\main_normal_web.py", line 703, in Main
+    vehicle.move()
+  File "C:\Users\Karthik\OneDrive\Documents\tra_app\main_normal_web.py", line 308, in move
+    vehiclesNotTurned[self.direction][self.lane].append(self)
+KeyError: 0

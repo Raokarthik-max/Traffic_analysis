@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Traffic Analysis & Automation</title>
+    <link rel="stylesheet" href="/css/style.css?v=202510282003">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <h1>🚦 Smart Traffic Analysis & Automation</h1>
+        </header>
+
+        <!-- Control Panel -->
+        <div class="control-panel">
+            <button id="startBtn" class="btn btn-success">▶ Start Simulations</button>
+            <button id="stopBtn" class="btn btn-danger" disabled>⏹ Stop Simulations</button>
+            
+            <div class="scenario-selector">
+                <label>Traffic Scenario:</label>
+                <select id="scenarioSelect">
+                    <option value="moderate" selected>☀️ Moderate Traffic</option>
+                    <option value="light">🌙 Light Traffic</option>
+                    <option value="heavy">🚗 Heavy Traffic</option>
+                    <option value="rush_hour">🚨 Rush Hour</option>
+                </select>
+            </div>
+
+            <!-- Emergency Vehicle Toggle -->
+            <div class="emergency-toggle">
+                <label class="toggle-label">
+                    <input type="checkbox" id="emergencyToggle" checked>
+                    <span class="toggle-slider"></span>
+                    <span class="toggle-text">🚑 Emergency Vehicles</span>
+                </label>
+            </div>
+
+            <div class="status-indicator" id="statusIndicator">
+                <span class="status-dot"></span>
+                <span id="statusText">Ready to start</span>
+            </div>
+        </div>
+
+        <!-- Sync Info -->
+        <div class="sync-info" id="syncInfo" style="display: none;">
+            <span id="syncMessage">Synchronized Traffic: Loading...</span>
+        </div>
+
+        <!-- Simulation Canvases -->
+        <div class="simulations-grid">
+            <!-- Normal Simulation -->
+            <div class="simulation-box">
+                <div class="sim-header">
+                    <h2>🕐 Fixed Timer (15s)</h2>
+                </div>
+                <canvas id="normalCanvas" width="700" height="400"></canvas>
+                <div class="metrics">
+                    <div class="metric-item">
+                        <span class="metric-label">Time Elapsed:</span>
+                        <span class="metric-value" id="normalTime">0s</span>
+                    </div>
+                    <div class="metric-item">
+                        <span class="metric-label">Total Spawned:</span>
+                        <span class="metric-value" id="normalTotal">0</span>
+                    </div>
+                    <div class="metric-item">
+                        <span class="metric-label">Vehicles Crossed:</span>
+                        <span class="metric-value" id="normalCrossed">0</span>
+                    </div>
+                    <div class="metric-item">
+                        <span class="metric-label">Avg Wait Time:</span>
+                        <span class="metric-value" id="normalWait">0.0s</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- AI Simulation -->
+            <div class="simulation-box">
+                <div class="sim-header">
+                    <h2>🤖 AI Adaptive (2-15s)</h2>
+                </div>
+                <canvas id="aiCanvas" width="700" height="400"></canvas>
+                <div class="metrics">
+                    <div class="metric-item">
+                        <span class="metric-label">Time Elapsed:</span>
+                        <span class="metric-value" id="aiTime">0s</span>
+                    </div>
+                    <div class="metric-item">
+                        <span class="metric-label">Total Spawned:</span>
+                        <span class="metric-value" id="aiTotal">0</span>
+                    </div>
+                    <div class="metric-item">
+                        <span class="metric-label">Vehicles Crossed:</span>
+                        <span class="metric-value" id="aiCrossed">0</span>
+                    </div>
+                    <div class="metric-item">
+                        <span class="metric-label">Avg Wait Time:</span>
+                        <span class="metric-value" id="aiWait">0.0s</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Manual Override Section -->
+        <div class="override-panel">
+            <h3>🎛️ Manual Override (Fixed Timer Only)</h3>
+            <p class="override-note">Force specific signal states for testing</p>
+            <div class="override-grid">
+                <div class="override-leg">
+                    <h4>Leg 0 (Right)</h4>
+                    <button class="btn-override btn-green" onclick="sendOverride(0, 'GREEN')">🟢 Green</button>
+                    <button class="btn-override btn-red" onclick="sendOverride(0, 'RED')">🔴 Red</button>
+                    <button class="btn-override btn-release" onclick="sendOverride(0, 'RELEASE')">↩️ Release</button>
+                </div>
+                <div class="override-leg">
+                    <h4>Leg 1 (Down)</h4>
+                    <button class="btn-override btn-green" onclick="sendOverride(1, 'GREEN')">🟢 Green</button>
+                    <button class="btn-override btn-red" onclick="sendOverride(1, 'RED')">🔴 Red</button>
+                    <button class="btn-override btn-release" onclick="sendOverride(1, 'RELEASE')">↩️ Release</button>
+                </div>
+                <div class="override-leg">
+                    <h4>Leg 2 (Left)</h4>
+                    <button class="btn-override btn-green" onclick="sendOverride(2, 'GREEN')">🟢 Green</button>
+                    <button class="btn-override btn-red" onclick="sendOverride(2, 'RED')">🔴 Red</button>
+                    <button class="btn-override btn-release" onclick="sendOverride(2, 'RELEASE')">↩️ Release</button>
+                </div>
+                <div class="override-leg">
+                    <h4>Leg 3 (Up)</h4>
+                    <button class="btn-override btn-green" onclick="sendOverride(3, 'GREEN')">🟢 Green</button>
+                    <button class="btn-override btn-red" onclick="sendOverride(3, 'RED')">🔴 Red</button>
+                    <button class="btn-override btn-release" onclick="sendOverride(3, 'RELEASE')">↩️ Release</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Performance Comparison -->
+        <div class="comparison-panel">
+            <h3>📊 Performance Comparison</h3>
+            <div class="comparison-grid">
+                <div class="comparison-item">
+                    <div class="comparison-label">Time Saved per Vehicle</div>
+                    <div class="comparison-value" id="timeSavedPerVehicle">0.0s</div>
+                </div>
+                <div class="comparison-item">
+                    <div class="comparison-label">Throughput Difference</div>
+                    <div class="comparison-value" id="throughputDiff">0 vehicles</div>
+                </div>
+                <div class="comparison-item">
+                    <div class="comparison-label">Efficiency Gain</div>
+                    <div class="comparison-value" id="efficiencyGain">0%</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Charts Section -->
+        <div class="charts-section">
+            <!-- Live Comparison Charts -->
+            <div class="charts-grid">
+                <div class="chart-box">
+                    <h3>⏱️ Wait Time Comparison (Live)</h3>
+                    <canvas id="waitTimeChart"></canvas>
+                </div>
+                <div class="chart-box">
+                    <h3>🚗 Vehicles Crossed Over Time</h3>
+                    <canvas id="crossedChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Vehicle Statistics Section -->
+            <div class="vehicle-stats-section">
+                <h3 class="section-title">📊 Vehicle Statistics</h3>
+                
+                <div class="stats-comparison-grid">
+                    <!-- Normal Simulation Stats -->
+                    <div class="stats-panel">
+                        <h4>🕐 Fixed Timer Statistics</h4>
+                        
+                        <!-- Direction Breakdown -->
+                        <div class="stats-card">
+                            <h5>🧭 Vehicles by Direction</h5>
+                            <div class="direction-stats">
+                                <div class="stat-row">
+                                    <span class="stat-icon">→</span>
+                                    <span class="stat-label">Right (Leg 0):</span>
+                                    <span class="stat-value" id="normalLeg0">0</span>
+                                    <span class="stat-queued" id="normalQueue0">(0 waiting)</span>
+                                </div>
+                                <div class="stat-row">
+                                    <span class="stat-icon">↓</span>
+                                    <span class="stat-label">Down (Leg 1):</span>
+                                    <span class="stat-value" id="normalLeg1">0</span>
+                                    <span class="stat-queued" id="normalQueue1">(0 waiting)</span>
+                                </div>
+                                <div class="stat-row">
+                                    <span class="stat-icon">←</span>
+                                    <span class="stat-label">Left (Leg 2):</span>
+                                    <span class="stat-value" id="normalLeg2">0</span>
+                                    <span class="stat-queued" id="normalQueue2">(0 waiting)</span>
+                                </div>
+                                <div class="stat-row">
+                                    <span class="stat-icon">↑</span>
+                                    <span class="stat-label">Up (Leg 3):</span>
+                                    <span class="stat-value" id="normalLeg3">0</span>
+                                    <span class="stat-queued" id="normalQueue3">(0 waiting)</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Vehicle Type Breakdown -->
+                        <div class="stats-card">
+                            <h5>🚗 Vehicles by Type</h5>
+                            <div class="type-stats">
+                                <div class="type-row">
+                                    <span class="type-icon">🚗</span>
+                                    <span class="type-label">Cars:</span>
+                                    <span class="type-value" id="normalCars">0</span>
+                                    <div class="type-bar">
+                                        <div class="type-bar-fill" id="normalCarsBar" style="width: 0%; background: #e74c3c;"></div>
+                                    </div>
+                                </div>
+                                <div class="type-row">
+                                    <span class="type-icon">🚌</span>
+                                    <span class="type-label">Buses:</span>
+                                    <span class="type-value" id="normalBuses">0</span>
+                                    <div class="type-bar">
+                                        <div class="type-bar-fill" id="normalBusesBar" style="width: 0%; background: #3498db;"></div>
+                                    </div>
+                                </div>
+                                <div class="type-row">
+                                    <span class="type-icon">🚚</span>
+                                    <span class="type-label">Trucks:</span>
+                                    <span class="type-value" id="normalTrucks">0</span>
+                                    <div class="type-bar">
+                                        <div class="type-bar-fill" id="normalTrucksBar" style="width: 0%; background: #27ae60;"></div>
+                                    </div>
+                                </div>
+                                <div class="type-row">
+                                    <span class="type-icon">🏍️</span>
+                                    <span class="type-label">Bikes:</span>
+                                    <span class="type-value" id="normalBikes">0</span>
+                                    <div class="type-bar">
+                                        <div class="type-bar-fill" id="normalBikesBar" style="width: 0%; background: #f39c12;"></div>
+                                    </div>
+                                </div>
+                                <div class="type-row">
+                                    <span class="type-icon">🚑</span>
+                                    <span class="type-label">Emergency:</span>
+                                    <span class="type-value" id="normalEmergency">0</span>
+                                    <div class="type-bar">
+                                        <div class="type-bar-fill" id="normalEmergencyBar" style="width: 0%; background: #c0392b;"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- AI Simulation Stats -->
+                    <div class="stats-panel">
+                        <h4>🤖 AI Adaptive Statistics</h4>
+                        
+                        <!-- Direction Breakdown -->
+                        <div class="stats-card">
+                            <h5>🧭 Vehicles by Direction</h5>
+                            <div class="direction-stats">
+                                <div class="stat-row">
+                                    <span class="stat-icon">→</span>
+                                    <span class="stat-label">Right (Leg 0):</span>
+                                    <span class="stat-value" id="aiLeg0">0</span>
+                                    <span class="stat-queued" id="aiQueue0">(0 waiting)</span>
+                                </div>
+                                <div class="stat-row">
+                                    <span class="stat-icon">↓</span>
+                                    <span class="stat-label">Down (Leg 1):</span>
+                                    <span class="stat-value" id="aiLeg1">0</span>
+                                    <span class="stat-queued" id="aiQueue1">(0 waiting)</span>
+                                </div>
+                                <div class="stat-row">
+                                    <span class="stat-icon">←</span>
+                                    <span class="stat-label">Left (Leg 2):</span>
+                                    <span class="stat-value" id="aiLeg2">0</span>
+                                    <span class="stat-queued" id="aiQueue2">(0 waiting)</span>
+                                </div>
+                                <div class="stat-row">
+                                    <span class="stat-icon">↑</span>
+                                    <span class="stat-label">Up (Leg 3):</span>
+                                    <span class="stat-value" id="aiLeg3">0</span>
+                                    <span class="stat-queued" id="aiQueue3">(0 waiting)</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Vehicle Type Breakdown -->
+                        <div class="stats-card">
+                            <h5>🚗 Vehicles by Type</h5>
+                            <div class="type-stats">
+                                <div class="type-row">
+                                    <span class="type-icon">🚗</span>
+                                    <span class="type-label">Cars:</span>
+                                    <span class="type-value" id="aiCars">0</span>
+                                    <div class="type-bar">
+                                        <div class="type-bar-fill" id="aiCarsBar" style="width: 0%; background: #e74c3c;"></div>
+                                    </div>
+                                </div>
+                                <div class="type-row">
+                                    <span class="type-icon">🚌</span>
+                                    <span class="type-label">Buses:</span>
+                                    <span class="type-value" id="aiBuses">0</span>
+                                    <div class="type-bar">
+                                        <div class="type-bar-fill" id="aiBusesBar" style="width: 0%; background: #3498db;"></div>
+                                    </div>
+                                </div>
+                                <div class="type-row">
+                                    <span class="type-icon">🚚</span>
+                                    <span class="type-label">Trucks:</span>
+                                    <span class="type-value" id="aiTrucks">0</span>
+                                    <div class="type-bar">
+                                        <div class="type-bar-fill" id="aiTrucksBar" style="width: 0%; background: #27ae60;"></div>
+                                    </div>
+                                </div>
+                                <div class="type-row">
+                                    <span class="type-icon">🏍️</span>
+                                    <span class="type-label">Bikes:</span>
+                                    <span class="type-value" id="aiBikes">0</span>
+                                    <div class="type-bar">
+                                        <div class="type-bar-fill" id="aiBikesBar" style="width: 0%; background: #f39c12;"></div>
+                                    </div>
+                                </div>
+                                <div class="type-row">
+                                    <span class="type-icon">🚑</span>
+                                    <span class="type-label">Emergency:</span>
+                                    <span class="type-value" id="aiEmergency">0</span>
+                                    <div class="type-bar">
+                                        <div class="type-bar-fill" id="aiEmergencyBar" style="width: 0%; background: #c0392b;"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Export Options -->
+        <div class="export-panel">
+            <h3>💾 Export Data</h3>
+            <button class="btn btn-secondary" onclick="exportData('json')">📄 Export JSON</button>
+            <button class="btn btn-secondary" onclick="exportData('csv')">📊 Export CSV</button>
+        </div>
+
+        <!-- Session History -->
+        <div class="history-panel">
+            <div class="history-header">
+                <h3>📜 Session History</h3>
+                <div class="history-controls">
+                    <button class="btn btn-secondary" onclick="loadHistory()">🔄 Refresh</button>
+                    <button class="btn btn-danger-outline" onclick="confirmClearHistory()">🗑️ Clear History</button>
+                </div>
+            </div>
+            <div id="historyTable"></div>
+        </div>
+
+        <!-- Footer -->
+        <footer>
+            <p>Author: Raokarthik-max | 2025-10-28 19:33:15 UTC</p>
+        </footer>
+    </div>
+
+    <!-- Confirmation Modal -->
+    <div id="confirmModal" class="modal">
+        <div class="modal-content">
+            <h3>⚠️ Confirm Clear History</h3>
+            <p>Are you sure you want to delete all session history?</p>
+            <p class="modal-warning">This action cannot be undone!</p>
+            <div class="modal-buttons">
+                <button class="btn btn-secondary" onclick="closeConfirmModal()">Cancel</button>
+                <button class="btn btn-danger" onclick="clearHistoryConfirmed()">Yes, Clear All</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="/js/controller.js"></script>
+    <script src="/js/charts.js"></script>
+</body>
+</html>

@@ -1,0 +1,27 @@
+{
+  "time_elapsed": 168,
+  "total_vehicles": 336,
+  "total_crossed": 116,
+  "leg_crossed": [
+    48,
+    14,
+    47,
+    7
+  ],
+  "leg_queued": [
+    94,
+    2,
+    122,
+    2
+  ],
+  "avg_wait": 62.95,
+  "mode": "FIXED_TIMER",
+  "vehicle_types": {
+    "car": 127,
+    "bus": 64,
+    "truck": 51,
+    "bike": 94,
+    "emergency": 0
+  },
+  "timestamp": 1762160516.9669156
+}
